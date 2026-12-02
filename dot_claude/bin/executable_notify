@@ -1,0 +1,15 @@
+#!/bin/bash
+# Notification hook: desktop notification through Ghostty (OSC 777), naming the session's worktree.
+input="$(cat)"
+# Inside a cmux pane, cmux's own claude wrapper already raises the alert; a second
+# OSC 777 here would show every notification twice.
+[ -n "$CMUX_SURFACE_ID" ] && exit 0
+where="$(basename "$(jq -r '.cwd // empty' <<<"$input")")"
+group="$(basename "$(dirname "$(jq -r '.cwd // empty' <<<"$input")")")"
+case "$(jq -r '.cwd // empty' <<<"$input")" in
+	"$HOME/z/wt/"*) where="$group/$where" ;;
+esac
+title="Claude · ${where:-session}"
+body="$(jq -r '.message // "Needs your attention"' <<<"$input" | tr -d '\000-\037;')"
+seq="$(printf '\033]777;notify;%s;%s\007' "$title" "$body")"
+jq -nc --arg seq "$seq" '{terminalSequence: $seq}'

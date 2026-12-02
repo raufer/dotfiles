@@ -1,0 +1,30 @@
+[user]
+	email = raufer92@gmail.com
+	name = raufer
+[gitbutler]
+	aiModelProvider = anthropic
+[core]
+	pager = delta
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+[merge]
+	conflictStyle = zdiff3
+[push]
+	autoSetupRemote = true
+[rerere]
+	enabled = true
+[fetch]
+	prune = true
+[rebase]
+	autoStash = true
+[diff]
+	algorithm = histogram
+[branch]
+	sort = -committerdate
+[init]
+	defaultBranch = main
+[merge "mergiraf"]
+	name = mergiraf
+	driver = mergiraf merge --git %O %A %B -s %S -x %X -y %Y -p %P -l %L

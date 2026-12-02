@@ -1,0 +1,42 @@
+# Ghostty config. Reload: cmd+shift+,   Docs: https://ghostty.org/docs/config
+# Options: ghostty +show-config --default --docs
+
+# ── Look ──────────────────────────────────────────────────────────────
+font-family = JetBrainsMono Nerd Font Mono
+font-size = 14
+theme = light:Catppuccin Latte,dark:Catppuccin Mocha
+window-padding-x = 12
+window-padding-y = 8
+window-padding-balance = true
+macos-titlebar-style = tabs
+
+# ── Feel ──────────────────────────────────────────────────────────────
+# Left Option acts as Alt (fzf Alt-C, word jumps); right Option still types accents.
+macos-option-as-alt = left
+mouse-hide-while-typing = true
+copy-on-select = clipboard
+shell-integration-features = cursor,sudo,title,ssh-terminfo
+
+# Drop-down terminal from anywhere (needs Accessibility permission for Ghostty).
+keybind = global:cmd+grave_accent=toggle_quick_terminal
+
+# Desktop banner when a command that ran 30s+ finishes while Ghostty is not focused
+# (e.g. a long `just verify`). Default action is a bell only.
+notify-on-command-finish = unfocused
+notify-on-command-finish-action = no-bell,notify
+notify-on-command-finish-after = 30s
+
+# ── Panes ─────────────────────────────────────────────────────────────
+# Dim the splits you're not in, so the focused one is obvious.
+unfocused-split-opacity = 0.85
+# ⌥⌘S: write this pane's whole scrollback to a temp file and copy its path,
+# to hand to Claude ("read <path>").
+keybind = super+alt+s=write_scrollback_file:copy
+# ⌥⌘R: lock this pane against typing (prod shell, k9s on prod); scroll and copy still work.
+keybind = super+alt+r=toggle_readonly
+
+# ── Windows ───────────────────────────────────────────────────────────
+# Reopen windows, tabs and splits after quit or reboot.
+window-save-state = always
+# ⌘Z / ⌘⇧T reopens a closed tab or split for 30s instead of 5s.
+undo-timeout = 30s

@@ -1,0 +1,53 @@
+// Zed keymap: your Neovim habits. Reference: https://zed.dev/docs/key-bindings
+// Your own nvim mappings (lua/mappings.lua) plus NvChad's defaults; leader = space.
+[
+  {
+    "context": "vim_mode == insert",
+    "bindings": {
+      // jk leaves insert mode
+      "j k": "vim::NormalBefore"
+    }
+  },
+  {
+    "context": "vim_mode == normal && !menu",
+    "bindings": {
+      // ; opens the : command line
+      ";": ["workspace::SendKeystrokes", ":"],
+
+      // find: files, word across the project, open buffers
+      "space f f": "file_finder::Toggle",
+      "space f w": "pane::DeploySearch",
+      "space f b": "tab_switcher::Toggle",
+      "space f m": "editor::Format",
+
+      // file tree
+      "ctrl-n": "workspace::ToggleLeftDock",
+      "space e": "project_panel::ToggleFocus",
+
+      // buffers (tabs)
+      "tab": "pane::ActivateNextItem",
+      "shift-tab": "pane::ActivatePreviousItem",
+      "space x": "pane::CloseActiveItem",
+      "ctrl-s": "workspace::Save",
+
+      // splits
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-j": "workspace::ActivatePaneDown",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-l": "workspace::ActivatePaneRight",
+
+      // misc
+      "space /": "editor::ToggleComments",
+      "space r n": "editor::ToggleRelativeLineNumbers",
+      "space t h": "theme_selector::Toggle",
+      "space h": "terminal_panel::Toggle",
+      "space g t": "git_panel::ToggleFocus"
+    }
+  },
+  {
+    "context": "vim_mode == visual && !menu",
+    "bindings": {
+      "space /": "editor::ToggleComments"
+    }
+  }
+]
