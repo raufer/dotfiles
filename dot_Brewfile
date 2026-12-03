@@ -13,16 +13,22 @@ brew "awscli"
 brew "bat"
 # Resource monitor. C++ version and continuation of bashtop and bpytop
 brew "btop"
+# Binary installation for rust projects
+brew "cargo-binstall"
 # Manage your dotfiles across multiple diverse machines, securely
 brew "chezmoi"
 # Diff that understands syntax
 brew "difftastic"
 # Load/unload environment variables based on $PWD
 brew "direnv"
+# Command-line DNS Client for Humans
+brew "doggo"
 # Disk Usage/Free Utility - a better 'df' alternative
 brew "duf"
 # More intuitive version of du in rust
 brew "dust"
+# Diff tool for YAML files, and sometimes JSON
+brew "dyff"
 # Modern, maintained replacement for ls
 brew "eza"
 # Simple, fast and user-friendly alternative to find
@@ -35,6 +41,8 @@ brew "fzf"
 brew "gh"
 # Syntax-highlighting pager for git and diff output
 brew "git-delta"
+# Audit git repos for secrets
+brew "gitleaks", pin: true
 # Render markdown on the CLI
 brew "glow"
 # Easiest way to access your cloud
@@ -63,6 +71,8 @@ brew "kustomize"
 brew "lazydocker"
 # Simple terminal UI for git commands
 brew "lazygit"
+# Mac App Store command-line interface
+brew "mas"
 # Syntax-aware git merge driver
 brew "mergiraf"
 # Polyglot runtime manager (asdf rust clone)
@@ -75,6 +85,8 @@ brew "neovim"
 brew "ripgrep"
 # Utility that provides fast incremental file transfer
 brew "rsync"
+# Rust toolchain installer
+brew "rustup"
 # Intuitive find & replace CLI
 brew "sd"
 # Editor of encrypted files
@@ -87,6 +99,8 @@ brew "stern"
 brew "temporal"
 # Official tldr client written in Rust
 brew "tlrc"
+# Network diagnostic tool, inspired by mtr
+brew "trippy"
 # Vi 'workalike' with many additional features
 brew "vim"
 # Execute commands when watched files change
@@ -109,13 +123,29 @@ brew "fluxcd/tap/flux", trusted: true
 brew "getsentry/tools/sentry-cli", trusted: true
 # Terraform
 brew "hashicorp/tap/terraform", trusted: true
+# Enable Windows-like alt-tab
+cask "alt-tab"
+# Managed desktop virtualization solution
+cask "citrix-workspace"
+# Anthropic's official Claude AI desktop app
+cask "claude"
 # JetBrains Mono patched with Nerd Fonts developer icons
 cask "font-jetbrains-mono-nerd-font"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
+# Web browser
+cask "google-chrome"
 # Replacement for Docker Desktop
 cask "orbstack"
 # Control your tools with a few keystrokes
 cask "raycast"
+# Team communication and collaboration software
+cask "slack"
+# System monitor for the menu bar
+cask "stats"
+# Menu bar manager
+cask "thaw"
 # Multiplayer code editor
 cask "zed"
+# Keeps the Mac awake
+mas "Amphetamine", id: 937984704

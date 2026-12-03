@@ -8,6 +8,10 @@
     "commandPaletteSearchesAllSurfaces": true,
     "sendAnonymousTelemetry": false
   },
+  "notifications": {
+    // No desktop banner while cmux is the active app; the pane ring and Feed still show it.
+    "suppressWhenAppFocused": true
+  },
   "$schema": "https://raw.githubusercontent.com/manaflow-ai/cmux/main/web/data/cmux.schema.json",
   "schemaVersion": 1,
 

@@ -1,6 +1,8 @@
 {
   "controls": [
     { "id": "agents", "title": "Agents", "command": "claude agents", "cwd": "z/core-services" },
-    { "id": "git", "title": "Git", "command": "lazygit", "cwd": "z/core-services", "height": 320 }
+    { "id": "git", "title": "Git", "command": "lazygit", "cwd": "z/core-services", "height": 320 },
+    { "id": "prs", "title": "PRs", "command": "gh dash", "cwd": "z/core-services" },
+    { "id": "k8s", "title": "Kubernetes", "command": "k9s --readonly", "cwd": "z/core-services" }
   ]
 }
