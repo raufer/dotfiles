@@ -1,2 +1,4 @@
 # Local tool overrides, never committed (see the mise.local.toml in ~/z/munus)
 mise.local.toml
+
+**/.claude/settings.local.json
